@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CipherVault | Text Encryption</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header>
+            <span class="brand">CIPHERVAULT</span>
+            <h1>Text Encryption &amp; Decryption</h1>
+            <p>Protect your messages with cryptography.</p>
+        </header>
+
+        <section class="vault">
+
+            <label for="algorithm">
+                Encryption Algorithm
+            </label>
+
+            <select id="algorithm">
+                <option value="AES">AES-256</option>
+                <option value="DES">
+                    DES (Educational Only)
+                </option>
+                <option value="RSA">RSA-2048</option>
+            </select>
+
+            <p id="algorithmInfo" class="algorithm-info">
+                AES-256-GCM provides authenticated encryption.
+            </p>
+
+            <label for="inputText">Input Text</label>
+
+            <textarea id="inputText"
+                placeholder="Enter your message here..."
+                rows="5"
+                spellcheck="false"></textarea>
+
+            <label for="key">Encryption Key</label>
+
+            <div class="key-container">
+                <input type="text" id="key"
+                    placeholder="Enter or generate a key"
+                    autocomplete="off"
+                    spellcheck="false">
+
+                <button id="generateKey" type="button">
+                    Generate Key
+                </button>
+            </div>
+
+            <div id="rsaKeys" hidden>
+                <label for="publicKey">RSA Public Key</label>
+
+                <textarea id="publicKey"
+                    rows="4"
+                    spellcheck="false"
+                    placeholder="Public key"></textarea>
+
+                <label for="privateKey">RSA Private Key</label>
+
+                <textarea id="privateKey"
+                    rows="4"
+                    spellcheck="false"
+                    placeholder="Private key"></textarea>
+            </div>
+
+            <div class="actions">
+
+                <button id="encryptBtn" type="button">
+                    Encrypt
+                </button>
+
+                <button id="decryptBtn" type="button">
+                    Decrypt
+                </button>
+
+            </div>
+
+            <label for="outputText">Output Result</label>
+
+            <textarea id="outputText"
+                rows="5"
+                placeholder="Your result will appear here..."
+                readonly></textarea>
+
+            <div class="secondary-actions">
+
+                <button id="copyBtn" type="button">
+                    Copy Output
+                </button>
+
+                <button id="clearBtn" type="button">
+                    Clear All
+                </button>
+
+            </div>
+
+            <p id="status" aria-live="polite"></p>
+
+        </section>
+
+        <p class="privacy">
+            Cryptographic operations are performed locally
+            in your browser.
+        </p>
+
+        <footer>
+            <p>Developed by Aritra Mandal</p>
+            <p>Pinnacle Labs | Cybersecurity Internship 2026</p>
+        </footer>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

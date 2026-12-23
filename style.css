@@ -1,0 +1,298 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #080f1e;
+    --card: #111c30;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #26354b;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand {
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 6px;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 10px 0;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.vault {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    margin-top: 20px;
+}
+
+.vault > label:first-child {
+    margin-top: 0;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    min-width: 0;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    padding: 13px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #64748b;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+}
+
+select {
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+.algorithm-info {
+    font-size: 12px;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.08);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    margin-top: 10px;
+    border-radius: 4px;
+}
+
+.key-container {
+    display: flex;
+    gap: 10px;
+}
+
+.key-container input {
+    flex: 1;
+}
+
+button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 12px 18px;
+    transition: background 0.2s,
+        border-color 0.2s;
+}
+
+button:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#generateKey {
+    background: #1e3a5f;
+    color: #93c5fd;
+    border: 1px solid #2c4a70;
+    white-space: nowrap;
+}
+
+#generateKey:hover {
+    background: #254b7c;
+}
+
+#rsaKeys {
+    margin-top: 15px;
+}
+
+#rsaKeys textarea {
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 14px;
+    font-size: 14px;
+}
+
+#encryptBtn {
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: #ffffff;
+}
+
+#encryptBtn:hover {
+    background: var(--accent-hover);
+}
+
+#decryptBtn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: #93c5fd;
+}
+
+#decryptBtn:hover {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+#outputText {
+    font-family: monospace;
+    font-size: 13px;
+    color: #93c5fd;
+    overflow-wrap: anywhere;
+}
+
+.secondary-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.secondary-actions button {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.secondary-actions button:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+#clearBtn:hover {
+    color: #f87171;
+    border-color: #f87171;
+}
+
+#status {
+    min-height: 20px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #34d399;
+    overflow-wrap: anywhere;
+}
+
+#status.error {
+    color: #f87171;
+}
+
+.privacy {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 24px;
+}
+
+footer p:first-child {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+@media (max-width: 540px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .vault {
+        padding: 20px;
+    }
+
+    .key-container {
+        flex-direction: column;
+    }
+
+    .secondary-actions button {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
